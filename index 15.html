@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Starshot Auxílio</title>
+
+<!-- Evita erro se não tiver manifest -->
+<!-- <link rel="manifest" href="manifest.json"> -->
+
+<meta name="theme-color" content="#2a004d">
+
+<!-- iOS -->
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Starshot">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #2a004d, #000);
+    color: white;
+}
+
+/* SPLASH */
+#splash {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2a004d, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.logo {
+    font-size: 40px;
+    color: red;
+    font-weight: bold;
+    letter-spacing: 3px;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red; }
+    25% { text-shadow: -2px -2px purple; }
+    50% { text-shadow: 2px -2px red; }
+    75% { text-shadow: -2px 2px purple; }
+    100% { text-shadow: 2px 2px red; }
+}
+
+/* SERVIDOR */
+#server {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    display: none;
+    padding: 20px;
+    z-index: 9998;
+}
+
+/* LOGIN */
+#login {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* APP */
+#app {
+    display: none;
+    padding: 20px;
+    text-align: center;
+}
+
+input {
+    padding: 12px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 200px;
+}
+
+button {
+    padding: 12px;
+    width: 220px;
+    border: none;
+    border-radius: 10px;
+    background: red;
+    color: white;
+    font-size: 16px;
+}
+
+.botao {
+    background: rgba(128, 0, 128, 0.2);
+    border: 2px solid red;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+    color: red;
+    font-size: 18px;
+}
+
+#injetar {
+    margin-top: 30px;
+    background: red;
+    color: black;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+    <div class="logo">STARSHOT</div>
+</div>
+
+<div id="server">
+    <div id="log">Iniciando sistema...</div>
+</div>
+
+<div id="login">
+    <h2>Login</h2>
+    <input type="text" id="user" placeholder="Usuário">
+    <input type="password" id="pass" placeholder="Senha">
+    <button id="btnLogin">Entrar</button>
+</div>
+
+<div id="app">
+    <h1>STARSHOT AUXÍLIO</h1>
+
+    <div class="botao">Estabilizar Mira</div>
+    <div class="botao">Mira 2X</div>
+    <div class="botao">Mira 4X</div>
+    <div class="botao">HS Pescoço</div>
+
+    <button id="injetar">INJETAR</button>
+</div>
+
+<script>
+window.onload = function() {
+    try {
+        setTimeout(() => {
+            document.getElementById("splash").style.display = "none";
+            document.getElementById("server").style.display = "block";
+            iniciarServidor();
+        }, 1500);
+    } catch (e) {
+        alert("Erro ao iniciar: " + e.message);
+    }
+};
+
+function iniciarServidor() {
+    let log = document.getElementById("log");
+
+    let mensagens = [
+        "Conectando ao servidor...",
+        "Verificando segurança...",
+        "Carregando sistema...",
+        "Conexão estabelecida ✔"
+    ];
+
+    let i = 0;
+
+    let intervalo = setInterval(() => {
+        if (i < mensagens.length) {
+            log.innerHTML += "<br>" + mensagens[i];
+            i++;
+        } else {
+            clearInterval(intervalo);
+
+            setTimeout(() => {
+                document.getElementById("server").style.display = "none";
+                document.getElementById("login").style.display = "flex";
+            }, 1200);
+        }
+    }, 700);
+}
+
+document.getElementById("btnLogin").onclick = function() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(user === "starshot" && pass === "4502") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("app").style.display = "block";
+    } else {
+        alert("Login inválido!");
+    }
+};
+
+document.getElementById("injetar").onclick = function() {
+    // tenta abrir app
+    window.location.href = "freefire://";
+
+    // fallback seguro
+    setTimeout(() => {
+        window.location.href = "https://apps.apple.com/br/app/free-fire/id1300146617";
+    }, 2000);
+};
+</script>
+
+</body>
+</html>
